@@ -1,0 +1,4 @@
+pipeline_id,experiment_id,Validation_MAE,Validation_RMSE,Mean_time_ms,Complexity,Selection
+P1,E18,4.4,7.014271166700073,63.490887000261864,1,Seçildi
+P2,E19,7.2,8.87693640846886,71.31372459989507,1,Seçilmedi
+P3,E22,7.2,10.178408519999577,67.55377139998018,2,Seçilmedi
