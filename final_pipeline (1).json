@@ -1,0 +1,84 @@
+{
+    "locked": true,
+    "pipeline_id": "P1",
+    "experiment_id": "E18",
+    "selection_dataset": "validation",
+    "validation_frames": [
+        5,
+        19,
+        32,
+        39,
+        62
+    ],
+    "selection_criteria": [
+        "MAE",
+        "RMSE",
+        "Mean_time_ms",
+        "Complexity"
+    ],
+    "operation_order": [
+        "Contrast Stretching",
+        "Median 5x5",
+        "Otsu",
+        "Dilation",
+        "Connected Components"
+    ],
+    "intensity": {
+        "method": "Contrast Stretching",
+        "percentiles": [
+            1,
+            99
+        ],
+        "output_range": [
+            0,
+            255
+        ],
+        "dtype": "uint8"
+    },
+    "filter": {
+        "method": "Median",
+        "kernel_size": 5
+    },
+    "segmentation": {
+        "method": "Otsu",
+        "threshold_type": "THRESH_BINARY",
+        "max_value": 255,
+        "automatic_threshold": true
+    },
+    "morphology": {
+        "method": "Dilation 5x5",
+        "operations": [
+            "Dilation"
+        ],
+        "kernel_shape": "ellipse",
+        "kernel_size": [
+            5,
+            5
+        ],
+        "iterations": 1,
+        "watershed": false
+    },
+    "counting": {
+        "method": "Connected Components",
+        "connectivity": 8,
+        "min_area": 1,
+        "exclude_background": true
+    },
+    "validation_metrics": {
+        "MAE": 4.4,
+        "RMSE": 7.014271166700073,
+        "mean_time_ms": 63.490887000261864
+    },
+    "baseline": {
+        "intensity": "Original",
+        "filter": "None",
+        "segmentation": "Otsu",
+        "threshold_type": "THRESH_BINARY",
+        "max_value": 255,
+        "morphology": "None",
+        "counting": "Connected Components",
+        "connectivity": 8,
+        "min_area": 1,
+        "exclude_background": true
+    }
+}
