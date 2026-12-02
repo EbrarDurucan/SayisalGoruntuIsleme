@@ -1,0 +1,10 @@
+Blok,Yöntem,Başlangıç sayısı,Bitiş sayısı,Toplam değişim,Ortalama mutlak değişim,En büyük mutlak değişim
+1,Gerçek hücre sayısı,25,24,-1,0.25,1
+1,Baseline,1564,1607,43,10.75,16
+1,Nihai pipeline,57,71,14,3.5,7
+2,Gerçek hücre sayısı,25,25,0,0.0,0
+2,Baseline,1763,1756,-7,41.75,75
+2,Nihai pipeline,63,72,9,5.25,11
+3,Gerçek hücre sayısı,31,31,0,0.0,0
+3,Baseline,2222,2124,-98,46.0,136
+3,Nihai pipeline,75,68,-7,7.75,16
