@@ -1,0 +1,16 @@
+group,sequence,frame,filename,reference_filename,reference_count,status
+development,01,25,t025.tif,man_track025.tif,24,Mevcut
+development,01,50,t050.tif,man_track050.tif,23,Mevcut
+development,01,52,t052.tif,man_track052.tif,21,Mevcut
+development,01,69,t069.tif,man_track069.tif,21,Mevcut
+development,01,73,t073.tif,man_track073.tif,21,Mevcut
+development,01,76,t076.tif,man_track076.tif,21,Mevcut
+development,01,77,t077.tif,man_track077.tif,21,Mevcut
+development,01,78,t078.tif,man_track078.tif,20,Mevcut
+development,01,81,t081.tif,man_track081.tif,20,Mevcut
+development,01,91,t091.tif,man_track091.tif,20,Mevcut
+validation,01,5,t005.tif,man_track005.tif,23,Mevcut
+validation,01,19,t019.tif,man_track019.tif,23,Mevcut
+validation,01,32,t032.tif,man_track032.tif,24,Mevcut
+validation,01,39,t039.tif,man_track039.tif,24,Mevcut
+validation,01,62,t062.tif,man_track062.tif,21,Mevcut
