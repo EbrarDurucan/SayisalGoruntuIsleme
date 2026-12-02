@@ -1,0 +1,5 @@
+experiment_id,intensity,filter,segmentation,morphology,parameters,count_MAE,RMSE,mean_time_ms
+E01,Original,None,Otsu,None,Dönüşüm yok; connectivity=8; min_area=1,727.0,731.8767655828404,23.2494066999152
+E02,Contrast Stretching,None,Otsu,None,"Percentile=(1,99); connectivity=8; min_area=1",600.3,601.0608122311752,62.08406159998958
+E03,Histogram Equalization,None,Otsu,None,Global equalization; connectivity=8; min_area=1,28432.8,29078.728428182687,30.512388399984047
+E04,CLAHE,None,Otsu,None,"clipLimit=2.0, tileGridSize=(8,8); connectivity=8; min_area=1",616.2,616.7424097627793,28.12415839998721
