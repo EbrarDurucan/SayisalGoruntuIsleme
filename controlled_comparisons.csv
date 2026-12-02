@@ -1,0 +1,29 @@
+before,after,change,MAE_before,MAE_after,MAE_difference
+E01,E02,Yoğunluk dönüşümü,727.0,600.3,-126.70000000000005
+E01,E03,Yoğunluk dönüşümü,727.0,28432.8,27705.8
+E01,E04,Yoğunluk dönüşümü,727.0,616.2,-110.79999999999995
+E02,E05,Gaussian filtre,600.3,82.7,-517.5999999999999
+E05,E06,Gaussian kernel boyutu,82.7,35.8,-46.900000000000006
+E02,E07,Median filtre,600.3,27.3,-573.0
+E02,E08,Keskinleştirme,600.3,31086.5,30486.2
+E07,E09,Sabit eşik 40,27.3,53.6,26.3
+E09,E10,Sabit eşik 80,53.6,28.9,-24.700000000000003
+E10,E11,Sabit eşik 120,28.9,54.7,25.800000000000004
+E07,E12,Adaptif eşikleme,27.3,7970.4,7943.099999999999
+E07,E13,Morfolojik işlem,27.3,19.4,-7.900000000000002
+E07,E14,Morfolojik işlem,27.3,6.7,-20.6
+E07,E15,Morfolojik işlem,27.3,9.7,-17.6
+E07,E16,Morfolojik işlem,27.3,14.6,-12.700000000000001
+E07,E17,Morfolojik işlem,27.3,18.8,-8.5
+E07,E18,Morfolojik işlem,27.3,3.9,-23.400000000000002
+E07,E19,Morfolojik işlem,27.3,5.3,-22.0
+E07,E20,Morfolojik işlem,27.3,7.6,-19.700000000000003
+E07,E21,Morfolojik işlem,27.3,7.3,-20.0
+E07,E22,Morfolojik işlem,27.3,5.3,-22.0
+E07,E23,Morfolojik işlem,27.3,26.0,-1.3000000000000007
+E13,E17,Erosion kernel boyutu,19.4,18.8,-0.5999999999999979
+E14,E18,Dilation kernel boyutu,6.7,3.9,-2.8000000000000003
+E15,E19,Opening kernel boyutu,9.7,5.3,-4.3999999999999995
+E16,E20,Closing kernel boyutu,14.6,7.6,-7.0
+E21,E22,İşlem sırası,7.3,5.3,-2.0
+E21,E23,Watershed eklenmesi,7.3,26.0,18.7
