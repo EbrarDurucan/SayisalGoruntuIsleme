@@ -1,0 +1,16 @@
+sequence,block,frame,filename,reference_filename,reference_count
+02,1,0,t000.tif,man_track000.tif,25
+02,1,1,t001.tif,man_track001.tif,25
+02,1,2,t002.tif,man_track002.tif,25
+02,1,3,t003.tif,man_track003.tif,24
+02,1,4,t004.tif,man_track004.tif,24
+02,2,26,t026.tif,man_track026.tif,25
+02,2,27,t027.tif,man_track027.tif,25
+02,2,28,t028.tif,man_track028.tif,25
+02,2,29,t029.tif,man_track029.tif,25
+02,2,30,t030.tif,man_track030.tif,25
+02,3,58,t058.tif,man_track058.tif,31
+02,3,59,t059.tif,man_track059.tif,31
+02,3,60,t060.tif,man_track060.tif,31
+02,3,61,t061.tif,man_track061.tif,31
+02,3,62,t062.tif,man_track062.tif,31
