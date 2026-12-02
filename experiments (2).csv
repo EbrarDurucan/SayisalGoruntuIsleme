@@ -1,0 +1,13 @@
+experiment_id,intensity,filter,segmentation,morphology,parameters,count_MAE,RMSE,mean_time_ms
+E01,Original,None,Otsu,None,Dönüşüm yok; connectivity=8; min_area=1,727.0,731.8767655828404,23.2494066999152
+E02,Contrast Stretching,None,Otsu,None,"Percentile=(1,99); connectivity=8; min_area=1",600.3,601.0608122311752,62.08406159998958
+E03,Histogram Equalization,None,Otsu,None,Global equalization; connectivity=8; min_area=1,28432.8,29078.728428182687,30.512388399984047
+E04,CLAHE,None,Otsu,None,"clipLimit=2.0, tileGridSize=(8,8); connectivity=8; min_area=1",616.2,616.7424097627793,28.12415839998721
+E05,Contrast Stretching,Gaussian 3x3,Otsu,None,"Percentile=(1,99); kernel=(3,3); sigma=0; connectivity=8; min_area=1",82.7,85.22264957157809,24.62593080008446
+E06,Contrast Stretching,Gaussian 5x5,Otsu,None,"Percentile=(1,99); kernel=(5,5); sigma=0; connectivity=8; min_area=1",35.8,37.69350076604719,25.165618099799758
+E07,Contrast Stretching,Median 5x5,Otsu,None,"Percentile=(1,99); kernel=5; connectivity=8; min_area=1",27.3,30.283658959907736,26.724442100112356
+E08,Contrast Stretching,Sharpening,Otsu,None,"Percentile=(1,99); kernel=[[0,-1,0],[-1,5,-1],[0,-1,0]]; connectivity=8; min_area=1",31086.5,36851.38966307783,28.64054390011006
+E09,Contrast Stretching,Median 5x5,Fixed Threshold 40,None,"Percentile=(1,99); kernel=5; threshold=40; connectivity=8; min_area=1",53.6,54.69186411158427,44.92326880008477
+E10,Contrast Stretching,Median 5x5,Fixed Threshold 80,None,"Percentile=(1,99); kernel=5; threshold=80; connectivity=8; min_area=1",28.9,31.146428366668303,45.124969800144754
+E11,Contrast Stretching,Median 5x5,Fixed Threshold 120,None,"Percentile=(1,99); kernel=5; threshold=120; connectivity=8; min_area=1",54.7,56.30008880987667,47.263845299949026
+E12,Contrast Stretching,Median 5x5,Adaptive Gaussian,None,"Percentile=(1,99); kernel=5; blockSize=51; C=-5; connectivity=8; min_area=1",7970.4,7994.7292136757205,61.80428359994039
