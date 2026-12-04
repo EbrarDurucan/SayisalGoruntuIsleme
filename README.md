@@ -62,6 +62,50 @@ Gerekli kütüphaneler `main.ipynb` dosyasının başlangıcında kurulur:
 
 `requirements.txt` dosyasında kullanılan kütüphaneler ve gerçek çalışma ortamındaki sürümleri belirtilmelidir. Notebook kurulum komutunda sürümler sabitlenmemiştir.
 
+### 4.1. Yazılım Ortamı ve Kütüphane Sürümleri
+
+- **Çalışma ortamı:** Google Colab
+- **Python sürümü:** 3.13.18
+- **Bağımlılık dosyası:** `requirements.txt`
+
+Mevcut çalışma ortamında belirlenen Python kütüphaneleri
+ve sürümleri aşağıda verilmiştir.
+
+| Kütüphane | Sürüm |
+|---|---|
+| NumPy | 2.4.6 |
+| Pandas | 2.2.3 |
+| OpenCV (opencv-python-headless) | 5.1.0.95 |
+| SciPy | 1.16.3 |
+| Scikit-image | 0.25.2 |
+| Scikit-learn | 1.6.1 |
+| Matplotlib | 3.10.0 |
+| Tifffile | 2026.11.16 |
+| Imagecodecs | 2026.11.11 |
+
+### 4.2. Kütüphanelerin Kurulumu
+
+Deneylerin tekrarlanabilirliğini desteklemek amacıyla
+kütüphane sürümleri `requirements.txt` dosyasına
+kaydedilmiştir.
+
+Gerekli kütüphaneler aşağıdaki komutla yüklenebilir:
+
+```bash
+pip install -r requirements.txt
+```
+
+Google Colab ortamında ise `requirements.txt` dosyası
+çalışma dizinine yerleştirildikten sonra aşağıdaki
+komut çalıştırılmalıdır:
+
+```python
+%pip install -r requirements.txt
+```
+
+İşlem süreleri kullanılan donanım ve çalışma ortamına
+bağlı olarak farklılık gösterebilir.
+
 ## 5. Google Colab ortamında çalıştırma
 
 1. [Google Colab](https://colab.research.google.com/) üzerinden `main.ipynb` dosyasını açın.
