@@ -172,17 +172,110 @@ Yoğunluk histogramları, filtreleme, segmentasyon, morfoloji ve doğrulama kar�
 
 Bölüm 12’de test referansları kullanılmadan 15 görüntü için baseline ve nihai pipeline tahminleri üretilir (toplam 30 tahmin). SHA-256 değerleri `final_pipeline_locked.py`, `final_pipeline.json` ve `test_predictions_locked.csv` için hesaplanarak `locked_hashes.json` dosyasına kaydedilir. Bölüm 13’te bu üç dosyanın bütünlüğü doğrulandıktan sonra `02_GT/TRA` referansları okunur. Test sonuçlarına göre parametreler değiştirilmez. Kilitleme commit’i ile test değerlendirme commit’i ayrı olmalıdır; SHA-256 kontrolü tek başına commit sırasını doğrulamaz.
 
-## 10. Sonuç özeti
+## 10. Sonuç Özeti
 
-| Metrik                  | Baseline  | Nihai pipeline |
-| ----------------------- | --------- | -------------- |
-| Test MAE                | 1804,4    | 41,2           |
-| Test RMSE               | 1819,6715 | 41,7213        |
-| Bias                    | 1804,4    | 41,2           |
-| Tam sayım doğruluğu (%) | 0,0       | 0,0            |
-| Ortalama süre (ms)      | 12,8198   | 73,0924        |
+Proje kapsamında klasik görüntü işleme yöntemleri kullanılarak
+23 farklı deneysel konfigürasyon ve üç aday pipeline değerlendirilmiştir.
+Geliştirme ve doğrulama deneyleri sonucunda P1 (E18), nihai pipeline
+olarak seçilmiştir.
 
-Nihai pipeline bağımsız testte MAE değerini %97,72 azaltmıştır. Ancak fazla sayım problemi devam etmiş ve farklı sekanslara genelleme başarısı sınırlı kalmıştır. İşlem süreleri çalışma ortamının donanımına göre değişebilir.
+### 10.1. Geliştirme ve Doğrulama Sonuçları
+
+| Veri grubu | Nihai pipeline MAE |
+|------------|-------------------:|
+| Geliştirme | 3,90 |
+| Doğrulama | 4,40 |
+| Bağımsız test | 41,20 |
+
+Nihai pipeline, geliştirme kümesinde baseline MAE değerini
+727,0'dan 3,9'a düşürerek %99,46 oranında hata azalması sağlamıştır.
+Doğrulama aşamasında ise üç aday pipeline arasında en düşük MAE,
+RMSE ve ortalama işlem süresi değerlerini elde etmiştir.
+
+### 10.2. Bağımsız Test Performansı
+
+Sequence 02 üzerinden seçilen 15 bağımsız test görüntüsünde
+baseline ve nihai pipeline karşılaştırılmıştır.
+
+| **Metrik** | **Baseline** | **Nihai pipeline** |
+|------------|-------------:|-------------------:|
+| Test MAE | 1804,4 | 41,2 |
+| Test RMSE | 1819,6715 | 41,7213 |
+| Bias | 1804,4 | 41,2 |
+| Tam sayım doğruluğu (%) | 0,0 | 0,0 |
+| Ortalama süre (ms) | 12,8198 | 73,0924 |
+
+**Kaynak:** `test_metrics.csv`
+
+### 10.3. Temel Bulgular
+
+- Nihai pipeline, bağımsız test kümesinde MAE değerini
+  **%97,72 oranında azaltmıştır.**
+- 15 test görüntüsünün tamamında baseline yönteminden
+  daha düşük mutlak hata elde edilmiştir.
+- Gürültü kaynaklı fazla sayım önemli ölçüde azaltılmıştır.
+- RMSE ve Bias değerlerinde belirgin iyileşme sağlanmıştır.
+- Ortalama işlem süresi yaklaşık 5,7 kat artmıştır.
+- Tam sayım doğruluğu %0 olarak kalmış ve fazla sayım
+  problemi tamamen giderilememiştir.
+
+### 10.4. Zamansal Analiz Sonuçları
+
+Üç bağımsız test bloğunda ardışık görüntüler arasındaki
+hücre sayısı değişimleri incelenmiştir.
+
+| Test bloğu | Baseline | Nihai pipeline |
+|------------|---------:|---------------:|
+| Blok 1 – Kare 0–4 | 10,75 | 3,50 |
+| Blok 2 – Kare 26–30 | 41,75 | 5,25 |
+| Blok 3 – Kare 58–62 | 46,00 | 7,75 |
+
+Tablodaki değerler ortalama mutlak ardışık hücre sayısı
+değişimini ifade etmektedir.
+
+Nihai pipeline, üç test bloğunun tamamında daha düşük
+sayım dalgalanmaları üreterek zamansal açıdan daha kararlı
+sonuçlar sağlamıştır. Ancak gerçek hücre sayıları tam olarak
+yansıtılamamıştır.
+
+**Kaynak:** `temporal_summary.csv`
+
+### 10.5. Sınırlamalar ve Geliştirilebilecek Yönler
+
+Doğrulama kümesinde 4,4 olan MAE değerinin bağımsız test
+kümesinde 41,2'ye yükselmesi, yöntemin farklı görüntü
+sekanslarına genelleme başarısının sınırlı olduğunu göstermektedir.
+
+Bu durumun olası nedenleri:
+
+- Sekanslar arasındaki piksel yoğunluğu farklılıkları.
+- Arka plan gürültüsünün hücre olarak algılanması.
+- Hücre bölgelerinin parçalı segmentasyonu.
+- Minimum nesne alanının 1 piksel olarak belirlenmesi.
+- Hücrelerin şekil, boyut ve parlaklık farklılıkları.
+
+Gelecek çalışmalarda minimum nesne alanı filtrelemesi,
+arka plan düzeltme, alternatif eşikleme yöntemleri ve farklı
+morfolojik işlemler araştırılabilir. Daha fazla görüntü sekansı
+kullanılarak genelleme performansı geliştirilebilir.
+
+### 10.6. Genel Değerlendirme
+
+Çalışma sonucunda klasik görüntü işleme yöntemlerinin
+uygun algoritma ve parametrelerle birleştirilmesinin hücre
+sayım hatalarını önemli ölçüde azaltabildiği gösterilmiştir.
+
+Nihai pipeline, baseline yöntemine kıyasla daha düşük sayım
+hatası ve daha kararlı zamansal sonuçlar üretmiştir. Bununla
+birlikte, bağımsız test görüntülerindeki fazla sayım problemi
+ve sınırlı genelleme performansı yöntemin geliştirilmeye
+açık olduğunu göstermektedir.
+
+Çalışmada derin öğrenme yöntemleri kullanılmamış, bütün
+deneyler klasik görüntü işleme teknikleriyle gerçekleştirilmiştir.
+
+**Not:** İşlem süreleri kullanılan donanıma ve çalışma
+ortamına bağlı olarak değişiklik gösterebilir.
 
 ## 11. Ek Görselleştirme Çalışmaları
 
