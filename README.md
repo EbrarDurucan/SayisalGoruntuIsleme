@@ -214,7 +214,13 @@ Yoğunluk histogramları, filtreleme, segmentasyon, morfoloji ve doğrulama kar�
 
 ## 9. Test veri sızıntısının önlenmesi
 
-Bölüm 12’de test referansları kullanılmadan 15 görüntü için baseline ve nihai pipeline tahminleri üretilir (toplam 30 tahmin). SHA-256 değerleri `final_pipeline_locked.py`, `final_pipeline.json` ve `test_predictions_locked.csv` için hesaplanarak `locked_hashes.json` dosyasına kaydedilir. Bölüm 13’te bu üç dosyanın bütünlüğü doğrulandıktan sonra `02_GT/TRA` referansları okunur. Test sonuçlarına göre parametreler değiştirilmez. Kilitleme commit’i ile test değerlendirme commit’i ayrı olmalıdır; SHA-256 kontrolü tek başına commit sırasını doğrulamaz.
+Bölüm 12’de test referansları kullanılmadan 15 görüntü için baseline ve nihai pipeline tahminleri üretilir (toplam 30 tahmin). SHA-256 değerleri `final_pipeline_locked.py`, `final_pipeline.json` ve `test_predictions_locked.csv` için hesaplanarak `locked_hashes.json` dosyasına kaydedilir.
+
+Bölüm 13’te bu üç dosyanın bütünlüğü doğrulandıktan sonra `02_GT/TRA` referansları okunur. Test değerlendirmesi sırasında yeni tahmin üretilmez ve test sonuçlarına göre parametreler değiştirilmez. Değerlendirme sonunda dosyaların bütünlüğü tekrar kontrol edilir.
+
+Notebook'un yeniden çalıştırılabilirliğini sağlamak amacıyla her tam çalıştırmada `/content/reproduction_outputs` altında bağımsız bir çalışma klasörü oluşturulur. Böylece önceki çalıştırmalarda oluşturulan kilitli dosyaların üzerine yazılması önlenir.
+
+Kilitleme commit’i ile test değerlendirme commit’i ayrı olmalıdır. SHA-256 kontrolü tek başına commit sırasını doğrulamaz.
 
 ## 10. Sonuç Özeti
 
